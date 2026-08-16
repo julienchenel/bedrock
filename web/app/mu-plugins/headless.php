@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Plugin Name: Headless
  * Description: Turns this WordPress install into a headless CMS: exposes a clean
@@ -14,7 +15,6 @@
 
 namespace Bedrock\Headless;
 
-use WP_REST_Request;
 use WP_REST_Response;
 
 if (!defined('ABSPATH')) {

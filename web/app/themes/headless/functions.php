@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Theme Name: Headless
  * Description: Minimal theme for a headless WordPress install. It only renders
