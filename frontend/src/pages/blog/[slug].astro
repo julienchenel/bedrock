@@ -1,0 +1,76 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getSite } from '~/lib/wp';
+
+export async function getStaticPaths() {
+  const { getPosts } = await import('~/lib/wp');
+  const posts = await getPosts(50);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const site = await getSite();
+
+const author = post._embedded?.author?.[0];
+const featured = post._embedded?.['wp:featuredmedia']?.[0];
+
+const date = new Date(post.date).toLocaleDateString('fr-FR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout site={site} title={`${post.title.rendered} · ${site.name}`}>
+  <article>
+    <a href="/">&larr; Retour</a>
+
+    <h1 set:html={post.title.rendered} />
+
+    <p class="post__meta">
+      <time datetime={post.date}>{date}</time>
+      {author && <span> · {author.name}</span>}
+    </p>
+
+    {
+      featured && (
+        <img
+          class="post__thumbnail"
+          src={featured.source_url}
+          alt={featured.alt_text || post.title.rendered}
+        />
+      )
+    }
+
+    <div class="post__content" set:html={post.content.rendered} />
+  </article>
+</BaseLayout>
+
+<style>
+  .post__meta {
+    color: #666;
+    font-size: 0.875rem;
+  }
+  .post__thumbnail {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+  .post__content {
+    line-height: 1.7;
+  }
+  .post__content :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  .post__content :global(pre) {
+    overflow-x: auto;
+    background: #f4f4f4;
+    padding: 1rem;
+    border-radius: 4px;
+  }
+</style>

@@ -1,0 +1,9 @@
+{
+    "name": "bedrock/headless-theme",
+    "type": "wordpress-theme",
+    "description": "Minimal fallback theme for the headless WordPress install.",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3"
+    }
+}

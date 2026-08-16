@@ -1,0 +1,9 @@
+/**
+ * Theme Name: Headless
+ * Description: Minimal theme for a headless WordPress install.
+ * Author:      Vibe Code
+ * License:     MIT
+ *
+ * Empty style.css header so WordPress recognises this as a valid theme.
+ * The real styling lives in the Astro frontend in `frontend/`.
+ */
