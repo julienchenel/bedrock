@@ -1,0 +1,19 @@
+# Build output
+dist/
+.astro/
+src/env.d.ts
+
+# Dependencies
+node_modules/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store

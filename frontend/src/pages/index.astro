@@ -1,0 +1,17 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import PostCard from '~/components/PostCard.astro';
+import { getPosts, getSite } from '~/lib/wp';
+
+const [site, posts] = await Promise.all([getSite(), getPosts(10)]);
+---
+
+<BaseLayout site={site}>
+  <section>
+    {posts.length === 0 ? (
+      <p>Aucun article pour le moment. Publiez un article dans WordPress pour le voir apparaître ici.</p>
+    ) : (
+      posts.map((post) => <PostCard post={post} />)
+    )}
+  </section>
+</BaseLayout>
